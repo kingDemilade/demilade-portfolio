@@ -343,3 +343,45 @@ document.addEventListener("DOMContentLoaded", () => {
 
   motionVideos.forEach(video => observer.observe(video));
 });
+
+document.querySelectorAll('#panel-social .social-video-grid').forEach((grid, index) => {
+  const heading = grid.previousElementSibling;
+  grid.id = `social-video-grid-${index + 1}`;
+
+  const controls = document.createElement('div');
+  controls.className = 'social-video-controls';
+  controls.hidden = true;
+  controls.setAttribute('role', 'group');
+  controls.setAttribute('aria-label', `${heading.textContent.trim()} video navigation`);
+
+  const makeArrow = (label, direction) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.setAttribute('aria-label', label);
+    button.setAttribute('aria-controls', grid.id);
+    button.addEventListener('click', () => {
+      if (button.getAttribute('aria-disabled') === 'true') return;
+
+      const gap = parseFloat(getComputedStyle(grid).columnGap);
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      grid.scrollBy({ left: direction * (grid.clientWidth + gap), behavior: reduceMotion ? 'instant' : 'smooth' });
+    });
+    controls.append(button);
+    return button;
+  };
+
+  const previous = makeArrow('Previous videos', -1);
+  const next = makeArrow('Next videos', 1);
+  grid.before(controls);
+
+  const updateControls = () => {
+    const maxScroll = grid.scrollWidth - grid.clientWidth;
+    controls.hidden = maxScroll <= 1;
+    previous.setAttribute('aria-disabled', String(grid.scrollLeft <= 1));
+    next.setAttribute('aria-disabled', String(grid.scrollLeft >= maxScroll - 1));
+  };
+
+  grid.addEventListener('scroll', updateControls, { passive: true });
+  new ResizeObserver(updateControls).observe(grid);
+  updateControls();
+});
