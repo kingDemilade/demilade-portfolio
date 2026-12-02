@@ -8,6 +8,9 @@
   <!-- Bootstrap CSS -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
 
+ <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.0.1/css/all.min.css" />
+
   <!-- Your custom stylesheet (optional for now) -->
   <link rel="stylesheet" href="css/style.css" />
   <link rel="stylesheet" href="css/media.css" />
@@ -60,7 +63,8 @@ Demilade's Portfolio
     <p class="page-subtitle">Explore standout designs from print to pixel.</p>
   </div>
 </header>
-<div class="disclaimer-block">
+<div class="disclaimer-block d-flex align-items-center gap-3 border-0 px-3">
+  <i class="fa-solid fa-circle-info fa-2x" aria-hidden="true"></i>
   <p>
     Selected projects include work created as part of my role with Palm Beach County.<br /> 
     These works are presented for portfolio purposes only. All rights belong to their respective organizations.
@@ -252,7 +256,7 @@ Demilade's Portfolio
       <div class="card h-100 project-card">
       <div class="project-media">
         <video class="card-img-top" autoplay muted loop playsinline>
-          <source src="videos/pbc-day/2026/pbc-day-2026-hero-web.mp4" type="video/mp4">
+          <source src="videos/pbc-day/2027/pbc-day-2027-hero-web.mp4" type="video/mp4">
           Your browser does not support the video tag.
         </video>
       </div>  
@@ -269,7 +273,7 @@ Demilade's Portfolio
     <!-- Hurricane Season - Palm Beach County -->    
     <div class="col-md-4">
       <div class="card h-100 project-card">
-       <span class="project-badge badge-soon">Coming Soon</span> <!-- -->
+   <!--    <span class="project-badge badge-soon">Coming Soon</span>  -->
       <div class="project-media">
         <video class="card-img-top" autoplay muted loop playsinline>
           <source src="videos/hurricane-season/intro_pbc-hurricane-season.mp4" type="video/mp4">
@@ -320,10 +324,46 @@ Demilade's Portfolio
       </div>
     </div>
 
+<!-- PBC 101 Series -->     
+    <div class="col-md-4">
+      <div class="card h-100 project-card">
+    <!--    <span class="project-badge badge-soon">Coming Soon</span> -->
+      <div class="project-media">
+        <video class="card-img-top" autoplay muted loop playsinline>
+          <source src="videos/pbc-101/intro-pbc101.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+      </div>  
+        <div class="card-body">
+          <h5 class="card-title">PBC 101 Series</h5>
+          <p class="card-text">A series of educational videos designed to help residents better understand Palm Beach County's services and resources.</p>
+  <!--      <a href="/projects/animations/writers-live.html" class="btn btn-primary">View Project</a> -->
+        </div>
+      </div>
+    </div>
+
+<!-- Inside PBC News -->     
+    <div class="col-md-4">
+      <div class="card h-100 project-card">
+    <!--    <span class="project-badge badge-soon">Coming Soon</span> -->
+      <div class="project-media">
+        <video class="card-img-top" autoplay muted loop playsinline>
+          <source src="videos/inside-pbc/2026_Intro_InsidePBC.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+      </div>  
+        <div class="card-body">
+          <h5 class="card-title">Inside PBC</h5>
+          <p class="card-text">A weekly feature highlighting the latest news and updates happening inside Palm Beach County.</p>
+  <!--      <a href="/projects/animations/writers-live.html" class="btn btn-primary">View Project</a> -->
+        </div>
+      </div>
+    </div>
+
 <!-- Writers LIVE 2022 -->      
     <div class="col-md-4">
       <div class="card h-100 project-card">
-       <span class="project-badge badge-progress">In Progress</span> <!-- -->
+   <!--    <span class="project-badge badge-progress">In Progress</span>  -->
       <div class="project-media">
         <video class="card-img-top" autoplay muted loop playsinline>
           <source src="videos/writers-live/writers-live-intro.mp4" type="video/mp4">
@@ -338,6 +378,8 @@ Demilade's Portfolio
       </div>
     </div>
 
+
+<!-- Dewey Says -->    
     <div class="col-md-4">
       <div class="card h-100 project-card">
        <span class="project-badge badge-soon">Coming Soon</span><!--  -->
@@ -411,7 +453,9 @@ Demilade's Portfolio
       <h3 class="h4 fw-bold mb-2 text-center">Social Media</h3>
    <!-- <p class="text-center mb-4">Includes sample cards while the rest of the gallery is being added.</p>-->
 
-      <h4 class="h5 fw-semibold mb-3 text-left">2024 Hurricane Season in Palm Beach County</h4>
+      <div class="social-video-heading">
+        <h4 class="h5 fw-semibold mb-0">2024 Hurricane Season in Palm Beach County</h4>
+      </div>
       <!-- Add each original post URL as href and remove aria-disabled when it is ready. -->
       <div class="social-video-grid social-video-grid-landscape">
 
@@ -505,7 +549,9 @@ Demilade's Portfolio
 
       </div>  
 
-      <h4 class="h5 fw-semibold mt-4 mt-md-5 mb-3 text-left">Palm Beach County Library System - 2022 Writers LIVE!</h4>
+      <div class="social-video-heading mt-4 mt-md-5">
+        <h4 class="h5 fw-semibold mb-0">Palm Beach County Library System - 2022 Writers LIVE!</h4>
+      </div>
 
       <div class="social-video-grid social-video-grid-landscape">
 
@@ -664,13 +710,133 @@ Demilade's Portfolio
         </article>
       </div>
 
-      <h4 class="h5 fw-semibold mt-4 mt-md-5 mb-3 text-left">Palm Beach County Public Affairs</h4>
+      <div class="social-video-heading mt-4 mt-md-5">
+        <h4 class="h5 fw-semibold mb-0">Inside PBC News</h4>
+      </div>
 
       <div class="social-video-grid social-video-grid-landscape">
 
         <article class="card social-video-card">
           <div class="social-video-poster">
-            <img src="images/projects/social-media/thumbnail_blank.jpg" alt="" loading="lazy" decoding="async">
+            <img src="images/projects/social-media/inside-pbc/2026_Cover-Image-Intro_InsidePBC.jpg" alt="" loading="lazy" decoding="async">
+          </div>
+          <div class="card-body">
+            <h5 class="card-title">Inside PBC News</h5>
+            <p class="card-text">February 16, 2023</p> <!-- -->
+            <a class="social-video-link stretched-link" href="https://youtu.be/t8-Os1BkHfQ?si=v-sUkquoN3fvvsoi" target="_blank" aria-disabled="true" aria-label="Watch Inside PBC News on YouTube"><span class="visually-hidden">Watch on YouTube</span></a>
+          </div>
+        </article>
+
+        <article class="card social-video-card">
+          <div class="social-video-poster">
+            <img src="images/projects/social-media/inside-pbc/2026_Cover-Image-Intro_InsidePBC.jpg" alt="" loading="lazy" decoding="async">
+          </div>
+          <div class="card-body">
+            <h5 class="card-title">Inside PBC News</h5>
+            <p class="card-text">March 16, 2023</p> <!-- -->
+            <a class="social-video-link stretched-link" href="https://youtu.be/NAsh0h9cGLw?si=pxzTETeWHUSLektl" target="_blank" aria-disabled="true" aria-label="Watch Inside PBC News on YouTube"><span class="visually-hidden">Watch on YouTube</span></a>
+          </div>
+        </article>
+
+        <article class="card social-video-card">
+          <div class="social-video-poster">
+            <img src="images/projects/social-media/inside-pbc/2026_Cover-Image-Intro_InsidePBC.jpg" alt="" loading="lazy" decoding="async">
+          </div>
+          <div class="card-body">
+            <h5 class="card-title">Inside PBC News</h5>
+            <p class="card-text">April 06, 2023</p> <!-- -->
+            <a class="social-video-link stretched-link" href="https://youtu.be/sLN3CKiK8GA?si=tvvS2c6LTvZp5laI" target="_blank" aria-disabled="true" aria-label="Watch Inside PBC News on YouTube"><span class="visually-hidden">Watch on YouTube</span></a>
+          </div>
+        </article>
+
+        <article class="card social-video-card">
+          <div class="social-video-poster">
+            <img src="images/projects/social-media/inside-pbc/2026_Cover-Image-Intro_InsidePBC.jpg" alt="" loading="lazy" decoding="async">
+          </div>
+          <div class="card-body">
+            <h5 class="card-title">Inside PBC News</h5>
+            <p class="card-text">May 03, 2023</p> <!-- -->
+            <a class="social-video-link stretched-link" href="https://youtu.be/RuFkyXG6IK4?si=95U67ySZqRrg9UJi" target="_blank" aria-disabled="true" aria-label="Watch Inside PBC News on YouTube"><span class="visually-hidden">Watch on YouTube</span></a>
+          </div>
+        </article>
+
+        <article class="card social-video-card">
+          <div class="social-video-poster">
+            <img src="images/projects/social-media/inside-pbc/2026_Cover-Image-Intro_InsidePBC.jpg" alt="" loading="lazy" decoding="async">
+          </div>
+          <div class="card-body">
+            <h5 class="card-title">Inside PBC News</h5>
+            <p class="card-text">May 11, 2023</p> <!-- -->
+            <a class="social-video-link stretched-link" href="https://youtu.be/TvS4s-Ye30c?si=gud0pjifETY9YCdH" target="_blank" aria-disabled="true" aria-label="Watch Inside PBC News on YouTube"><span class="visually-hidden">Watch on YouTube</span></a>
+          </div>
+        </article>
+
+        <article class="card social-video-card">
+          <div class="social-video-poster">
+            <img src="images/projects/social-media/inside-pbc/2026_Cover-Image-Intro_InsidePBC.jpg" alt="" loading="lazy" decoding="async">
+          </div>
+          <div class="card-body">
+            <h5 class="card-title">Inside PBC News</h5>
+            <p class="card-text">February 01, 2024</p> <!-- -->
+            <a class="social-video-link stretched-link" href="https://youtu.be/pn6lJf6lrA0?si=A1cJn20mrnMqd1pK" target="_blank" aria-disabled="true" aria-label="Watch Inside PBC News on YouTube"><span class="visually-hidden">Watch on YouTube</span></a>
+          </div>
+        </article>
+
+        <article class="card social-video-card">
+          <div class="social-video-poster">
+            <img src="images/projects/social-media/inside-pbc/2026_Cover-Image-Intro_InsidePBC.jpg" alt="" loading="lazy" decoding="async">
+          </div>
+          <div class="card-body">
+            <h5 class="card-title">Inside PBC News</h5>
+            <p class="card-text">February 08, 2024</p> <!-- -->
+            <a class="social-video-link stretched-link" href="https://youtu.be/AgSFyEk5F2o?si=jwHtBOzQE3LM65F7" target="_blank" aria-disabled="true" aria-label="Watch Inside PBC News on YouTube"><span class="visually-hidden">Watch on YouTube</span></a>
+          </div>
+        </article>
+
+        <article class="card social-video-card">
+          <div class="social-video-poster">
+            <img src="images/projects/social-media/inside-pbc/2026_Cover-Image-Intro_InsidePBC.jpg" alt="" loading="lazy" decoding="async">
+          </div>
+          <div class="card-body">
+            <h5 class="card-title">Inside PBC News</h5>
+            <p class="card-text">February 15, 2024</p> <!-- -->
+            <a class="social-video-link stretched-link" href="https://youtu.be/2DTrBVpzxec?si=9weFAyb7kPWZ8kha" target="_blank" aria-disabled="true" aria-label="Watch Inside PBC News on YouTube"><span class="visually-hidden">Watch on YouTube</span></a>
+          </div>
+        </article>
+
+        <article class="card social-video-card">
+          <div class="social-video-poster">
+            <img src="images/projects/social-media/inside-pbc/2026_Cover-Image-Intro_InsidePBC.jpg" alt="" loading="lazy" decoding="async">
+          </div>
+          <div class="card-body">
+            <h5 class="card-title">Inside PBC News</h5>
+            <p class="card-text">April 18, 2024</p> <!-- -->
+            <a class="social-video-link stretched-link" href="https://youtu.be/SOnnjUBrE3E?si=4mry629riL0XwttL" target="_blank" aria-disabled="true" aria-label="Watch Inside PBC News on YouTube"><span class="visually-hidden">Watch on YouTube</span></a>
+          </div>
+        </article>
+
+        <article class="card social-video-card">
+          <div class="social-video-poster">
+            <img src="images/projects/social-media/inside-pbc/2026_Cover-Image-Intro_InsidePBC.jpg" alt="" loading="lazy" decoding="async">
+          </div>
+          <div class="card-body">
+            <h5 class="card-title">Inside PBC News</h5>
+            <p class="card-text">June 06, 2024</p> <!-- -->
+            <a class="social-video-link stretched-link" href="https://youtu.be/irzTus7ygz4?si=dp_3emOiuJNNcYVH" target="_blank" aria-disabled="true" aria-label="Watch Inside PBC News on YouTube"><span class="visually-hidden">Watch on YouTube</span></a>
+          </div>
+        </article>
+      </div> <!-- END Inside PBC News -->
+
+
+      <div class="social-video-heading mt-4 mt-md-5">
+        <h4 class="h5 fw-semibold mb-0">Palm Beach County Public Affairs</h4>
+      </div>
+
+      <div class="social-video-grid social-video-grid-landscape">
+
+        <article class="card social-video-card">
+          <div class="social-video-poster">
+            <img src="images/projects/social-media/Poster_August-is-National-Water-Quality-Month.jpg" alt="" loading="lazy" decoding="async">
           </div>
           <div class="card-body">
             <h5 class="card-title">August is National Water Quality Month</h5>
@@ -681,7 +847,7 @@ Demilade's Portfolio
 
         <article class="card social-video-card">
           <div class="social-video-poster">
-            <img src="images/projects/social-media/thumbnail_blank.jpg" alt="" loading="lazy" decoding="async">
+            <img src="images/projects/social-media/Poster_2024_Back-To-School_pbcsd.jpg" alt="" loading="lazy" decoding="async">
           </div>
           <div class="card-body">
             <h5 class="card-title">Back to School Safety Reminders</h5>
@@ -690,20 +856,21 @@ Demilade's Portfolio
           </div>
         </article>
 
-    <!--     <article class="card social-video-card">
+    <!--  Connect PBC App Promo Video   -->
+        <article class="card social-video-card">
           <div class="social-video-poster">
-            <img src="images/projects/social-media/thumbnail_blank.jpg" alt="" loading="lazy" decoding="async">
+            <img src="images/projects/social-media/connect-pbc-app/YouTube-Thumbnail_Connect-PBC-App.png" alt="" loading="lazy" decoding="async">
           </div>
           <div class="card-body">
-            <h5 class="card-title">National Air Traffic Control Day</h5>
-            <p class="card-text">Collaboration with Palm Beach County Air Traffic Control</p>
-            <a class="social-video-link stretched-link" href="https://www.instagram.com/p/C9FJknqNU9y/?igsh=MXI3MXJvdHQ1M2hwNw%3D%3D" target="_blank" aria-disabled="true" aria-label="View the National Air Traffic Control Day Post on Instagram"><span class="visually-hidden">View Post on Instagram</span></a>
+            <h5 class="card-title">Connect PBC App Promo Video</h5>
+<!--             <p class="card-text">Promotional video for the Connect PBC app.</p> -->
+            <a class="social-video-link stretched-link" href="https://youtu.be/5ZDOKF_O8Q4?si=h1vE8X7OTI8-wwWI" target="_blank" aria-disabled="true" aria-label="View the Connect PBC App Promo Video on YouTube"><span class="visually-hidden">Watch on YouTube</span></a>
           </div>
-        </article>  -->
+        </article>  
 
         <article class="card social-video-card">
           <div class="social-video-poster">
-            <img src="images/projects/social-media/thumbnail_blank.jpg" alt="" loading="lazy" decoding="async">
+            <img src="images/projects/social-media/heat-advisory-alert.jpg" alt="" loading="lazy" decoding="async">
           </div>
           <div class="card-body">
             <h5 class="card-title">Heat Advisory Alert for Palm Beach County Residents</h5>
@@ -714,7 +881,7 @@ Demilade's Portfolio
 
         <article class="card social-video-card">
           <div class="social-video-poster">
-            <img src="images/projects/social-media/thumbnail_blank.jpg" alt="" loading="lazy" decoding="async">
+            <img src="images/projects/social-media/Poster_Summer Solstice.jpg" alt="" loading="lazy" decoding="async">
           </div>
           <div class="card-body">
             <h5 class="card-title">Happy Summer Solstice, Palm Beach County</h5>
@@ -901,8 +1068,8 @@ Demilade's Portfolio
 <footer class="projects-footer">
   <div class="container">
     <div class="projects-footer-content">
-      <p class="mb-0">&copy; <span id="year"></span> Demilade Haastrup. All rights reserved.</p>
-      <p class="mb-0">Portfolio includes work created during employment with Palm Beach County and other organizations.</p>
+      <p class="mb-0"><i class="fa-solid fa-briefcase me-2" aria-hidden="true"></i>Portfolio includes work created during employment with Palm Beach County and other organizations.</p>
+      <p class="mb-0">&copy; <span id="year"></span> Demilade Haastrup. All rights reserved.</p>      
     </div>
   </div>
 </footer>

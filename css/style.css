@@ -1168,9 +1168,18 @@ body.dark-mode .card .btn:focus {
   scroll-snap-align: start;
 }
 
+.social-video-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  margin-block-end: clamp(1rem, 3vw, 1.875rem);
+  padding-inline-end: clamp(.25rem, 1.2vw, .875rem);
+}
+
 .social-video-controls {
-  margin-block: -.5rem .5rem;
-  text-align: end;
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 .social-video-controls button {

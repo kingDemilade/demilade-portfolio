@@ -345,7 +345,8 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 document.querySelectorAll('#panel-social .social-video-grid').forEach((grid, index) => {
-  const heading = grid.previousElementSibling;
+  const headingRow = grid.previousElementSibling;
+  const heading = headingRow.querySelector('h4');
   grid.id = `social-video-grid-${index + 1}`;
 
   const controls = document.createElement('div');
@@ -372,7 +373,7 @@ document.querySelectorAll('#panel-social .social-video-grid').forEach((grid, ind
 
   const previous = makeArrow('Previous videos', -1);
   const next = makeArrow('Next videos', 1);
-  grid.before(controls);
+  headingRow.append(controls);
 
   const updateControls = () => {
     const maxScroll = grid.scrollWidth - grid.clientWidth;
