@@ -344,16 +344,25 @@ document.addEventListener("DOMContentLoaded", () => {
   motionVideos.forEach(video => observer.observe(video));
 });
 
-document.querySelectorAll('#panel-social .social-video-grid').forEach((grid, index) => {
+document.querySelectorAll('#panel-social .social-video-grid, #panel-banners .graphic-design-grid').forEach((grid, index) => {
   const headingRow = grid.previousElementSibling;
   const heading = headingRow.querySelector('h4');
-  grid.id = `social-video-grid-${index + 1}`;
+  const isBannerGallery = grid.classList.contains('graphic-design-grid');
+  const itemLabel = isBannerGallery ? 'banners' : 'videos';
+  grid.id = isBannerGallery ? 'website-banners-grid' : `social-video-grid-${index + 1}`;
 
   const controls = document.createElement('div');
   controls.className = 'social-video-controls';
   controls.hidden = true;
   controls.setAttribute('role', 'group');
-  controls.setAttribute('aria-label', `${heading.textContent.trim()} video navigation`);
+  controls.setAttribute('aria-label', `${heading.textContent.trim()} navigation`);
+
+  const cards = grid.querySelectorAll(':scope > .col, :scope > .social-video-card');
+  const position = document.createElement('span');
+  if (cards.length) {
+    position.className = 'gallery-position';
+    controls.append(position);
+  }
 
   const makeArrow = (label, direction) => {
     const button = document.createElement('button');
@@ -371,18 +380,56 @@ document.querySelectorAll('#panel-social .social-video-grid').forEach((grid, ind
     return button;
   };
 
-  const previous = makeArrow('Previous videos', -1);
-  const next = makeArrow('Next videos', 1);
+  const previous = makeArrow(`Previous ${itemLabel}`, -1);
+  const next = makeArrow(`Next ${itemLabel}`, 1);
   headingRow.append(controls);
 
   const updateControls = () => {
     const maxScroll = grid.scrollWidth - grid.clientWidth;
-    controls.hidden = maxScroll <= 1;
+    const fits = maxScroll <= 1;
+    controls.hidden = fits && !cards.length;
+    previous.hidden = fits;
+    next.hidden = fits;
     previous.setAttribute('aria-disabled', String(grid.scrollLeft <= 1));
     next.setAttribute('aria-disabled', String(grid.scrollLeft >= maxScroll - 1));
+
+    if (cards.length && grid.clientWidth) {
+      const stride = cards[0].getBoundingClientRect().width + parseFloat(getComputedStyle(grid).columnGap);
+      const firstVisible = Math.max(1, Math.min(cards.length, Math.round(grid.scrollLeft / stride) + 1));
+      position.textContent = `${firstVisible} of ${cards.length}`;
+    }
   };
 
   grid.addEventListener('scroll', updateControls, { passive: true });
   new ResizeObserver(updateControls).observe(grid);
   updateControls();
 });
+
+const graphicDesignViewer = document.getElementById('graphic-design-viewer');
+if (graphicDesignViewer && window.bootstrap?.Modal) {
+  const gallery = document.getElementById('panel-banners');
+  const modal = new bootstrap.Modal(graphicDesignViewer);
+  const title = document.getElementById('graphic-design-viewer-title');
+  const image = graphicDesignViewer.querySelector('.graphic-design-full-image');
+  let opener;
+
+  gallery.addEventListener('click', (event) => {
+    const link = event.target.closest('.graphic-design-preview');
+    if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+    event.preventDefault();
+    opener = link;
+    title.textContent = link.closest('.card').querySelector('.card-title').textContent;
+    image.alt = link.querySelector('img').alt;
+    image.src = link.href;
+    modal.show();
+  });
+
+  graphicDesignViewer.addEventListener('shown.bs.modal', () => {
+    graphicDesignViewer.querySelector('.btn-close').focus();
+  });
+  graphicDesignViewer.addEventListener('hidden.bs.modal', () => {
+    image.removeAttribute('src');
+    opener?.focus();
+  });
+}

@@ -1152,7 +1152,8 @@ body.dark-mode .card .btn:focus {
 }
 
 /* Social Media project gallery */
-.social-video-grid {
+.social-video-grid,
+.graphic-design-grid {
   --visible-cards: 2;
   --card-gap: clamp(.75rem, 2vw, 1.25rem);
   display: grid;
@@ -1163,7 +1164,8 @@ body.dark-mode .card .btn:focus {
   scroll-snap-type: x mandatory;
 }
 
-.social-video-grid > .social-video-card {
+.social-video-grid > .social-video-card,
+.graphic-design-grid > .col {
   min-width: 0;
   scroll-snap-align: start;
 }
@@ -1195,6 +1197,10 @@ body.dark-mode .card .btn:focus {
   vertical-align: middle;
 }
 
+.social-video-controls button[hidden] {
+  display: none;
+}
+
 .social-video-controls button::before {
   content: "";
   width: .65rem;
@@ -1204,7 +1210,7 @@ body.dark-mode .card .btn:focus {
   transform: translateX(-15%) rotate(45deg);
 }
 
-.social-video-controls button:first-child::before {
+.social-video-controls button:first-of-type::before {
   transform: translateX(15%) rotate(225deg);
 }
 
@@ -1324,3 +1330,74 @@ body.dark-mode .social-video-controls button:focus-visible {
     --visible-cards: 4;
   }
 }
+
+/* Graphic Design gallery */
+.graphic-design-grid {
+  --visible-cards: 1;
+}
+
+@media (min-width: 768px) {
+  .graphic-design-grid {
+    --visible-cards: 2;
+  }
+}
+
+.gallery-position {
+  display: inline-block;
+  margin-inline-end: .5rem;
+  padding: .25rem .625rem;
+  border: 1px solid rgb(127 127 127 / .3);
+  border-radius: 999px;
+  background: rgb(127 127 127 / .09);
+  font-size: .875rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  vertical-align: middle;
+}
+
+.graphic-design-preview:focus-visible {
+  outline-offset: -3px;
+}
+
+.graphic-design-grid:has(.graphic-design-preview) .graphic-design-empty {
+  display: none;
+}
+
+.graphic-design-preview {
+  display: block;
+  aspect-ratio: 3 / 1;
+  cursor: zoom-in;
+  background-color: rgb(127 127 127 / .1);
+}
+
+.graphic-design-preview img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.graphic-design-viewer-body {
+  overflow: auto;
+}
+
+.graphic-design-full-image {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  margin-inline: auto;
+}
+
+body.dark-mode #graphic-design-viewer {
+  color-scheme: dark;
+  --bs-modal-color: #f0f0f0;
+  --bs-modal-bg: #1a1a1a;
+  --bs-modal-header-border-color: #444;
+  --bs-modal-footer-border-color: #444;
+}
+
+body.dark-mode #graphic-design-viewer .btn-close {
+  filter: invert(1);
+}
+
