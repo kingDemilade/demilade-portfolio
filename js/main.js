@@ -73,6 +73,7 @@ toggleButtons.forEach(btn => {
   }
 
   function setActiveTab(tabName, { updateHash = true, save = true } = {}) {
+    if (tabName === 'print') tabName = 'banners';
     const targetButton = document.querySelector(`#tab-buttons [role="tab"][data-tab="${tabName}"]`);
     const targetPanel  = document.querySelector(`.tab-panel[role="tabpanel"][data-content="${tabName}"]`);
     if (!targetButton || !targetPanel) return;
@@ -146,16 +147,22 @@ toggleButtons.forEach(btn => {
   // Back/forward or manual hash edits
   window.addEventListener('hashchange', () => {
     const tabFromHash = location.hash.replace('#', '');
-    if (tabFromHash) setActiveTab(tabFromHash, { updateHash: false });
+    if (!tabFromHash) return;
+    setActiveTab(tabFromHash, { updateHash: false });
+    if (tabFromHash === 'print') document.getElementById('print')?.scrollIntoView();
   });
 
-  // Initial load: hash > localStorage > default ('print')
+  // Initial load: hash > localStorage > Graphic Design
   const initial =
     (location.hash && location.hash.replace('#','')) ||
     localStorage.getItem(TAB_KEY) ||
-    'print';
+    'banners';
 
-  setActiveTab(initial, { updateHash: true, save: true });
+  const openPrintSection = location.hash === '#print';
+  setActiveTab(initial, { updateHash: !openPrintSection });
+  if (openPrintSection) {
+    requestAnimationFrame(() => document.getElementById('print')?.scrollIntoView());
+  }
 })();
 
 /*

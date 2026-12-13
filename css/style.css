@@ -1332,6 +1332,10 @@ body.dark-mode .social-video-controls button:focus-visible {
 }
 
 /* Graphic Design gallery */
+#panel-banners #print {
+  scroll-margin-top: 5rem;
+}
+
 .graphic-design-grid {
   --visible-cards: 1;
 }
